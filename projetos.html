@@ -1,82 +1,243 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Projetos Maker | Manu All Maker 3D</title>
-  <meta name="description" content="Projetos maker aplicados à educação: impressão 3D, robótica, Arduino/ESP32 e ideias para aulas, oficinas e desafios. Veja o portfólio e o que vem por aí." />
-  <link rel="canonical" href="https://manuallmaker3d.com.br/projetos.html" />
-
-  <meta property="og:title" content="Projetos Maker | Manu All Maker 3D" />
-  <meta property="og:description" content="Projetos com impressão 3D, robótica educacional e eletrônica criativa. Ideias que viram aula, oficina ou desafio." />
-  <meta property="og:url" content="https://manuallmaker3d.com.br/projetos.html" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projetos maker para a escola e a bancada | Manu All Maker 3D</title>
+  <meta name="description" content="Projetos em vídeo de robótica, impressão 3D na escola, consertos com peças impressas, IA na educação e Tinkercad. Escolha um tema e comece.">
+  <link rel="canonical" href="https://manuallmaker3d.com.br/projetos">
+  <meta name="theme-color" content="#0b172e">
+  <meta property="og:site_name" content="Manu All Maker 3D">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projetos maker para a escola e a bancada | Manu All Maker 3D">
+  <meta property="og:description" content="Projetos em vídeo de robótica, impressão 3D na escola, consertos com peças impressas, IA na educação e Tinkercad. Escolha um tema e comece.">
+  <meta property="og:url" content="https://manuallmaker3d.com.br/projetos">
   <meta property="og:image" content="https://manuallmaker3d.com.br/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-
-  <link rel="stylesheet" href="style.css" />
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
-  <header>
-    <h1>Manu All Maker 3D</h1>
-    <p>Educação + Cultura Maker na prática</p>
-
-    <nav aria-label="Navegação principal">
-      <a href="index.html">Início</a>
-      <a href="projetos.html" aria-current="page">Projetos</a>
-      <a href="acoes.html">Ações</a>
-      <a href="downloads.html">Downloads</a>
-      <a href="sobre.html">Sobre</a>
-      <a href="contato.html">Contato</a>
-    </nav>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="faixa">
+      <a class="marca" href="/"><img src="/favicon.svg" alt="" width="36" height="36"> Manu All Maker 3D</a>
+      <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="/">Início</a></li>
+        <li><a href="/projetos" aria-current="page">Projetos</a></li>
+        <li><a href="/acoes">Ações</a></li>
+        <li><a href="/downloads">Downloads</a></li>
+        <li><a href="/sobre">Sobre</a></li>
+        <li><a href="/contato">Contato</a></li>
+      </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Projetos Maker</h2>
-      <p>
-        Aqui ficam os projetos que nascem do “e se…?” e viram protótipo.
-        Cada projeto é pensado para ser <strong>reaproveitado na escola</strong> como atividade, oficina ou desafio.
-      </p>
-      <p>
-        Em breve, cada projeto terá uma página própria com: materiais, arquivos, etapas, tempo estimado e link do vídeo.
-      </p>
-    </section>
-
-    <section>
-      <h2>Destaques e ideias em andamento</h2>
-      <ul>
-        <li><strong>Xadrez iluminado</strong>: lógica + eletrônica + programação (peças vazadas e tabuleiro com LEDs)</li>
-        <li><strong>Imprimi e Consertei</strong>: soluções reais com impressão 3D (peças quebradas, ajustes e personalização)</li>
-        <li><strong>Robótica educacional</strong>: Arduino/ESP32, sensores e automações criativas</li>
-        <li><strong>Projetos STEAM</strong>: energia, movimento e desafios mão na massa</li>
+  <main id="conteudo">
+<section class="titulo"><div class="faixa">
+      <h1>Projetos</h1>
+      <p class="chamada">Cada projeto nasceu de um problema real ou de uma pergunta de aula. Escolha um tema, assista e adapte.</p>
+    </div></section>
+    <section class="faixa">
+      <h2 class="oculto">Lista de projetos</h2>
+      <div class="filtros" role="group" aria-label="Filtrar por tema" hidden>
+        <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="robotica" aria-pressed="false">Robótica e eletrônica</button>
+        <button type="button" data-filtro="conserto" aria-pressed="false">Imprimi e Consertei</button>
+        <button type="button" data-filtro="escola" aria-pressed="false">Impressão 3D na escola</button>
+        <button type="button" data-filtro="digital" aria-pressed="false">IA e tecnologia</button>
+        <button type="button" data-filtro="ferramentas" aria-pressed="false">Ferramentas e testes</button>
+      </div>
+      <p class="oculto" id="contagem" aria-live="polite"></p>
+      <!-- PARA ADICIONAR UM PROJETO: copie um bloco <li class="cartao">…</li>, cole no começo da
+           lista e troque o código do vídeo (aparece duas vezes), o tempo, o título, o texto e o tema.
+           Temas aceitos em data-tema: robotica, conserto, escola, digital, ferramentas -->
+      <ul class="grade" id="projetos">
+        <li class="cartao" data-tema="robotica">
+          <a href="/mini-bip">
+            <span class="capa"><img src="https://i.ytimg.com/vi/woXGkRRgpS4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">13:25</span></span>
+            <h3>Mini Bip, um robô educacional</h3>
+          </a>
+          <p>A construção peça por peça, com os erros do caminho e um desafio de números binários.</p>
+          <p class="tema">Robótica e eletrônica · página do projeto</p>
+        </li>
+        <li class="cartao" data-tema="robotica">
+          <a href="https://www.youtube.com/watch?v=S0R32-G7wtQ">
+            <span class="capa"><img src="https://i.ytimg.com/vi/S0R32-G7wtQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">4:32</span></span>
+            <h3>Montando um robô na escola</h3>
+          </a>
+          <p>Cultura maker e BNCC Computação na prática, para adaptar à sua turma.</p>
+          <p class="tema">Robótica e eletrônica</p>
+        </li>
+        <li class="cartao" data-tema="robotica">
+          <a href="https://www.youtube.com/watch?v=Yw6Lnz3ws5s">
+            <span class="capa"><img src="https://i.ytimg.com/vi/Yw6Lnz3ws5s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">7:17</span></span>
+            <h3>Tabuleiro de xadrez com luz</h3>
+          </a>
+          <p>Reis translúcidos que acendem por indução ao pousar no tabuleiro impresso em 3D.</p>
+          <p class="tema">Robótica e eletrônica</p>
+        </li>
+        <li class="cartao" data-tema="robotica">
+          <a href="https://www.youtube.com/watch?v=jVd1Ct5i1PQ">
+            <span class="capa"><img src="https://i.ytimg.com/vi/jVd1Ct5i1PQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">2:48</span></span>
+            <h3>Teste de servos com osciloscópio</h3>
+          </a>
+          <p>Como conferir o sinal e o funcionamento de um servo antes de montar o projeto.</p>
+          <p class="tema">Robótica e eletrônica</p>
+        </li>
+        <li class="cartao" data-tema="escola">
+          <a href="https://www.youtube.com/watch?v=ypUIksQajA0">
+            <span class="capa"><img src="https://i.ytimg.com/vi/ypUIksQajA0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">19:01</span></span>
+            <h3>Matemática que dá para pegar</h3>
+          </a>
+          <p>Impressão 3D para tornar conceitos abstratos concretos, visuais e inclusivos.</p>
+          <p class="tema">Impressão 3D na escola</p>
+        </li>
+        <li class="cartao" data-tema="escola">
+          <a href="https://www.youtube.com/watch?v=jbt1_8AnvgQ">
+            <span class="capa"><img src="https://i.ytimg.com/vi/jbt1_8AnvgQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">8:55</span></span>
+            <h3>Ciências em três dimensões</h3>
+          </a>
+          <p>Coração, célula, vírus e corpo humano impressos para investigar em aula.</p>
+          <p class="tema">Impressão 3D na escola</p>
+        </li>
+        <li class="cartao" data-tema="escola">
+          <a href="https://www.youtube.com/watch?v=K5mFz28K0yI">
+            <span class="capa"><img src="https://i.ytimg.com/vi/K5mFz28K0yI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">4:45</span></span>
+            <h3>História: a escola como museu</h3>
+          </a>
+          <p>Réplicas feitas a partir de acervos digitais de museus do mundo todo.</p>
+          <p class="tema">Impressão 3D na escola</p>
+        </li>
+        <li class="cartao" data-tema="escola">
+          <a href="https://www.youtube.com/watch?v=sN6rp99PgPs">
+            <span class="capa"><img src="https://i.ytimg.com/vi/sN6rp99PgPs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">11:06</span></span>
+            <h3>Inclusão e BNCC Computação</h3>
+          </a>
+          <p>Um resumo de pesquisas sobre impressão 3D na educação inclusiva.</p>
+          <p class="tema">Impressão 3D na escola</p>
+        </li>
+        <li class="cartao" data-tema="escola">
+          <a href="https://www.youtube.com/watch?v=kEO5OfA4sak">
+            <span class="capa"><img src="https://i.ytimg.com/vi/kEO5OfA4sak/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">0:55</span></span>
+            <h3>Super Coletor</h3>
+          </a>
+          <p>O personagem de educação ambiental que saiu do cartaz e virou modelo 3D.</p>
+          <p class="tema">Impressão 3D na escola</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=1NBv11KHArY">
+            <span class="capa"><img src="https://i.ytimg.com/vi/1NBv11KHArY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">10:33</span></span>
+            <h3>Espelho de tomada personalizado</h3>
+          </a>
+          <p>Medir, modelar no Tinkercad e imprimir uma peça nova no lugar da quebrada.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=tG0LKgoU0MQ">
+            <span class="capa"><img src="https://i.ytimg.com/vi/tG0LKgoU0MQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">6:02</span></span>
+            <h3>Dispenser da lava e seca</h3>
+          </a>
+          <p>Uma peça que separa o sabão da pré-lavagem. Os arquivos estão em Downloads.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=pdKqRyEi7eo">
+            <span class="capa"><img src="https://i.ytimg.com/vi/pdKqRyEi7eo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">13:48</span></span>
+            <h3>Um difusor novo para a arandela</h3>
+          </a>
+          <p>O modelo saiu de linha, então a solução foi desenhar e imprimir.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=OyutalRjMos">
+            <span class="capa"><img src="https://i.ytimg.com/vi/OyutalRjMos/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">12:01</span></span>
+            <h3>Sapata de escada</h3>
+          </a>
+          <p>Uma ponteira de segurança para uma escada de alumínio que escorregava.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=dbEEtHHnlWI">
+            <span class="capa"><img src="https://i.ytimg.com/vi/dbEEtHHnlWI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">7:27</span></span>
+            <h3>Prateleira modular mais alta</h3>
+          </a>
+          <p>Um prolongador simples no Tinkercad para ganhar altura entre as prateleiras.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=2LS03kXZ9eE">
+            <span class="capa"><img src="https://i.ytimg.com/vi/2LS03kXZ9eE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">9:30</span></span>
+            <h3>De luminária queimada a spot</h3>
+          </a>
+          <p>Capacitores trocados e um suporte impresso deram vida nova ao LED.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="conserto">
+          <a href="https://www.youtube.com/watch?v=TXpJu2Hfa4Q">
+            <span class="capa"><img src="https://i.ytimg.com/vi/TXpJu2Hfa4Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">6:55</span></span>
+            <h3>A peça quebrada do ring light</h3>
+          </a>
+          <p>Modelagem do zero e impressão de uma peça pequena que resolveu tudo.</p>
+          <p class="tema">Imprimi e Consertei</p>
+        </li>
+        <li class="cartao" data-tema="digital">
+          <a href="https://www.youtube.com/watch?v=btsx6mYBr2Q">
+            <span class="capa"><img src="https://i.ytimg.com/vi/btsx6mYBr2Q/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">7:20</span></span>
+            <h3>IA na sala de aula</h3>
+          </a>
+          <p>Ética, privacidade e boas práticas para usar inteligência artificial na escola.</p>
+          <p class="tema">IA e tecnologia</p>
+        </li>
+        <li class="cartao" data-tema="digital">
+          <a href="https://www.youtube.com/watch?v=5MBhAkDFeZ8">
+            <span class="capa"><img src="https://i.ytimg.com/vi/5MBhAkDFeZ8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">3:04</span></span>
+            <h3>Do giz à inteligência artificial</h3>
+          </a>
+          <p>Cem anos de tecnologia na educação em três minutos.</p>
+          <p class="tema">IA e tecnologia</p>
+        </li>
+        <li class="cartao" data-tema="digital">
+          <a href="https://www.youtube.com/watch?v=vMobdVXvlfQ">
+            <span class="capa"><img src="https://i.ytimg.com/vi/vMobdVXvlfQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">4:19</span></span>
+            <h3>Quiz de educação midiática</h3>
+          </a>
+          <p>Perguntas e respostas para conversar sobre mídia com a turma.</p>
+          <p class="tema">IA e tecnologia</p>
+        </li>
+        <li class="cartao" data-tema="ferramentas">
+          <a href="https://www.youtube.com/watch?v=qbECQcUMaSE">
+            <span class="capa"><img src="https://i.ytimg.com/vi/qbECQcUMaSE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">3:13</span></span>
+            <h3>Revolve Sketch no Tinkercad</h3>
+          </a>
+          <p>Do perfil em 2D ao vaso, à roda e ao peão de xadrez em poucos minutos.</p>
+          <p class="tema">Ferramentas e testes</p>
+        </li>
+        <li class="cartao" data-tema="ferramentas">
+          <a href="https://www.youtube.com/watch?v=JneSfUzCMB8">
+            <span class="capa"><img src="https://i.ytimg.com/vi/JneSfUzCMB8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="tempo">5:02</span></span>
+            <h3>Creality Hi Combo</h3>
+          </a>
+          <p>Unboxing e primeiras impressões de um maker que também é educador.</p>
+          <p class="tema">Ferramentas e testes</p>
+        </li>
       </ul>
-    </section>
-
-    <section>
-      <h2>Quer ver os projetos em vídeo?</h2>
-      <p>
-        ▶ <a href="https://www.youtube.com/@Manu_All_Maker" target="_blank" rel="noopener">
-          Assistir no YouTube
-        </a>
-      </p>
-      <p>
-        Se você procura arquivos (STL, PDFs, slides), vá direto para:
-        <a href="downloads.html"><strong>Downloads</strong></a>.
-      </p>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 – Manu All Maker 3D • Educação + Cultura Maker</p>
-    <p>
-      ▶ <a href="https://www.youtube.com/@Manu_All_Maker" target="_blank" rel="noopener">YouTube</a>
-      • 📧 <a href="mailto:manu.embu@gmail.com">manu.embu@gmail.com</a>
-    </p>
+  <footer class="rodape">
+    <div class="faixa">
+      <p><strong>Manu All Maker 3D</strong><br>Educação e cultura maker, de professor para professor.</p>
+      <p><a href="https://www.youtube.com/@Manu_All_Maker">Canal no YouTube</a><br><a href="mailto:manu.embu@gmail.com">manu.embu@gmail.com</a></p>
+      <p><a href="/downloads">Downloads</a><br><a href="https://github.com/manuembu-ctrl/manuallmaker3d-site">Código deste site no GitHub</a></p>
+      <p class="fim">© 2026 Manu All Maker 3D</p>
+    </div>
   </footer>
+  <script src="/site.js" defer></script>
 </body>
 </html>

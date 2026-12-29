@@ -1,34 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://manuallmaker3d.com.br/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://manuallmaker3d.com.br/projetos.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://manuallmaker3d.com.br/acoes.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://manuallmaker3d.com.br/downloads.html</loc>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://manuallmaker3d.com.br/sobre.html</loc>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://manuallmaker3d.com.br/contato.html</loc>
-    <priority>0.5</priority>
-  </url>
-
+  <url><loc>https://manuallmaker3d.com.br/</loc></url>
+  <url><loc>https://manuallmaker3d.com.br/projetos</loc></url>
+  <url><loc>https://manuallmaker3d.com.br/mini-bip</loc></url>
+  <url><loc>https://manuallmaker3d.com.br/acoes</loc></url>
+  <url><loc>https://manuallmaker3d.com.br/downloads</loc></url>
+  <url><loc>https://manuallmaker3d.com.br/sobre</loc></url>
+  <url><loc>https://manuallmaker3d.com.br/contato</loc></url>
 </urlset>
