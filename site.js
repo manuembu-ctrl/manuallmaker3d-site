@@ -112,3 +112,45 @@ if (xadrez) {
   });
   xadrez.hidden = false;
 }
+
+// Desafio do Super Coletor
+const coletor = document.querySelector('.coletor');
+if (coletor) {
+  const REGRAS = {
+    papel: 'SE é papel ou papelão limpo e seco, ENTÃO vai para a lixeira azul.',
+    plástico: 'SE é plástico limpo, ENTÃO vai para a lixeira vermelha.',
+    vidro: 'SE é vidro, ENTÃO vai para a lixeira verde. Se estiver quebrado, peça ajuda a um adulto.',
+    metal: 'SE é metal limpo, ENTÃO vai para a lixeira amarela.',
+  };
+  const OLEO = 'SE é óleo de cozinha usado, ENTÃO vai em garrafa fechada para o ponto de coleta. Nunca na pia.';
+  const ELETRO = 'SE é pilha ou aparelho eletrônico, ENTÃO vai para um ponto de coleta próprio.';
+  const RESIDUOS = [
+    ['caderno velho', 'papel'], ['caixa de papelão limpa', 'papel'], ['jornal seco', 'papel'],
+    ['garrafa PET vazia', 'plástico'], ['pote de iogurte lavado', 'plástico'], ['frasco de xampu vazio', 'plástico'],
+    ['pote de geleia de vidro', 'vidro'], ['garrafa de vidro', 'vidro'],
+    ['latinha de alumínio', 'metal'], ['lata de milho lavada', 'metal'],
+    ['óleo de cozinha usado', 'ponto', OLEO], ['pilha gasta', 'ponto', ELETRO], ['celular quebrado', 'ponto', ELETRO],
+  ];
+  const botoes = [...coletor.querySelectorAll('[data-destino]')];
+  const nome = document.getElementById('residuo');
+  const regra = document.getElementById('regra');
+  let atual = 0;
+  const limpar = () => botoes.forEach((b) => b.setAttribute('aria-pressed', false));
+  botoes.forEach((b) => b.addEventListener('click', () => {
+    limpar();
+    b.setAttribute('aria-pressed', true);
+    const [, destino, propria] = RESIDUOS[atual];
+    regra.textContent = b.dataset.destino === destino
+      ? `Acertou! ${propria || REGRAS[destino]}`
+      : 'Ainda não. Olhe o material do resíduo e pense se ele precisa de cuidado especial.';
+  }));
+  document.getElementById('proximo').addEventListener('click', () => {
+    const antes = atual;
+    while (atual === antes) atual = Math.floor(Math.random() * RESIDUOS.length);
+    [nome.textContent] = RESIDUOS[atual];
+    limpar();
+    regra.textContent = 'Toque em um destino.';
+  });
+  limpar();
+  coletor.hidden = false;
+}
