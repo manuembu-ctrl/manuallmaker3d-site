@@ -1,0 +1,36 @@
+XADREZ COM LUZ - PEÇAS PARA IMPRESSÃO 3D
+Canal Manu_All_Maker - https://manuallmaker3d.com.br/xadrez-com-luz
+
+PEÇAS (medidas em mm)
+  tabuleiro_base ..... 246,5 x 246,5 x 4, com encaixe para as casas. PLA.
+  casas_brancas ...... 32 casas de 30 x 30 x 1. PLA branco.
+  casas_pretas ....... 32 casas de 30 x 30 x 1. PLA preto.
+  rei_xadrez ......... 50 x 50 x 100. PETG translúcido.
+
+ANTES DE IMPRIMIR
+1. Confira se a sua impressora aceita uma peça de 246,5 mm.
+2. O rei está com 50 mm de base, maior que a casa de 30 mm. Para caber na casa,
+   reduza no fatiador para cerca de 55%. Ele fica com 28 mm de base e 55 mm de altura.
+   A peça é vazada, com partes finas: confira a prévia do fatiador antes.
+3. Imprima uma casa só e teste o encaixe antes de imprimir as 32.
+
+COMO MONTAR
+1. Imprima a base, as casas brancas e as casas pretas em separado, uma cor de cada vez.
+2. Encaixe as casas na base, alternando as cores. A casa do canto, à direita de cada
+   jogador, é branca.
+
+O QUE MUDOU EM RELAÇÃO AO DESENHO ORIGINAL
+As casas vieram do projeto do Tinkercad e foram separadas por cor, com 0,1 mm de folga.
+A malha do rei foi simplificada para o arquivo ficar menor. A diferença medida para o original
+foi menor que 0,05 mm.
+
+EDITAR O TABULEIRO
+O link do Tinkercad está na página do projeto.
+
+SOBRE O REI
+Modelo criado por Manoel Santos a partir de uma imagem gerada por inteligência artificial.
+
+LICENÇA
+Creative Commons BY-NC-SA 4.0. Você pode usar, copiar e adaptar sem fins comerciais, com crédito
+a "Manoel Santos, canal Manu_All_Maker", e deve compartilhar as adaptações com a mesma licença.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
