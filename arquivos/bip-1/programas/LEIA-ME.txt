@@ -1,0 +1,27 @@
+PROGRAMAS DO BIP_1
+Canal Manu_All_Maker - https://manuallmaker3d.com.br/bip-1
+
+MINI BIP (dois cérebros)
+  rosto_cyd ............ rosto na tela CYD de 2,4" (ESP32-2432S024)
+  mini_bip_pescoco ..... teste do pescoço no Raspberry Pi Pico, que conversa com o rosto
+
+BIP (o irmão mais velho)
+  robo_corpo ........... programa do ESP32: sensores, rosto no tablet e jogo das palmas
+  teste_som ............ testa só o sensor de som
+  teste_ultrassom ...... testa só o sensor ultrassônico HC-SR04
+
+COMO USAR
+Abra cada pasta na Arduino IDE. Os arquivos de uma pasta ficam sempre juntos.
+Placas: "ESP32 Dev Module" para o rosto e o corpo, "Raspberry Pi Pico" (pacote de Earle Philhower) para o pescoço.
+Bibliotecas: LovyanGFX, WebSockets (Markus Sattler), ESP32Servo, DHT sensor library e Adafruit Unified Sensor.
+
+TELA COM RISCOS OU CORES TROCADAS?
+Há versões da CYD com controladores diferentes. No começo do rosto_cyd.ino, mude TIPO_PAINEL
+e INVERTER_CORES, uma coisa de cada vez, e teste de novo.
+
+REDE WI-FI DO BIP
+O Bip cria a rede "Bip-01" com a senha "robo1234", só de exemplo. Troque a senha em AP_SENHA
+antes de usar na escola. O rosto abre em http://192.168.4.1 e a versão leve em http://192.168.4.1/leve
+
+SENSORES
+Ligue cada sensor no programa (USAR_ULTRASSOM, USAR_SOM, USAR_IR, USAR_DHT) só depois de conectá-lo.

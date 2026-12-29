@@ -1,0 +1,40 @@
+MINI BIP v0.2 - PEÇAS PARA IMPRESSÃO 3D
+Projeto BIP_1, canal Manu_All_Maker - https://manuallmaker3d.com.br/bip-1
+
+Tamanho montado: cerca de 10 cm de profundidade, 11 cm de largura e 15 cm de altura.
+O projeto ainda está em construção. Confira as medidas antes de imprimir tudo.
+
+ANTES DE IMPRIMIR
+1. Meça as suas peças e compare:
+     Tela CYD de 2,4" (ESP32-2432S024): placa de 74 x 43 mm, 6 mm do vidro até as costas
+     Rodas: 44,3 mm de diâmetro e 18 mm de largura
+     Esferas dos rodízios: 10,5 mm
+     Motor N20: 12 x 10 mm, com 24 mm de comprimento sem o eixo
+     Kit pan/tilt para servos SG90: placa de baixo com 33 mm de lado
+2. Imprima primeiro a máscara preta. É rápida e serve de teste: a tela deve encaixar
+   na borda de trás e aparecer inteira na janela.
+
+PEÇAS (já na posição de impressão, sem suporte)
+  1_cabeca_mascara_PRETA ...... 1x  PLA preto
+  2_cabeca_moldura ............ 1x  PLA branco
+  3_cabeca_tras ............... 1x  PLA branco
+  4_base ...................... 1x  PLA branco
+  5_base_tampa ................ 1x  PLA branco
+  6_rodizio_esfera_PETG ....... 2x  PETG
+Sugestão: camada de 0,2 mm, 3 paredes e preenchimento de 15 a 20%.
+
+MONTAGEM
+1. Motores N20 nos berços, com o eixo passando pelo furo. Prenda com abraçadeira ou cola quente.
+2. Rodas pelo lado de fora, dentro do arco.
+3. Rodízios: coloque a esfera dentro da bucha e encaixe a bucha por baixo da base.
+4. Kit pan/tilt: cole ou parafuse dentro do contorno marcado na tampa. Os fios descem pelo furo atrás dele.
+5. Cabeça: máscara dentro da moldura, tela atrás da máscara e tampa traseira por último,
+   presa com 4 parafusos M2 x 8. Os rasgos em cruz prendem a cabeça no kit (M2 ou M3).
+
+QUER MUDAR UMA MEDIDA?
+O arquivo pecas.py gera todas as peças a partir dos números do começo do arquivo.
+Precisa de Python com numpy e scikit-image. Rode: python pecas.py
+
+ENERGIA
+O esquema completo de alimentação ainda será publicado. Não ligue mais de 5,5 V no pino VSYS do Pico.
+Bateria de lítio pede placa de proteção, carregador próprio e a presença de um adulto.

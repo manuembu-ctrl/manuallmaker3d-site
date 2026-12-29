@@ -124,6 +124,8 @@ dl{margin:0} dt{font-weight:600} dd{margin:0 0 .9rem;color:var(--suave)}
 .lista{list-style:disc;padding-left:1.2rem}
 .lista li{margin-bottom:.6rem}
 
+.desenho{width:100%;border:1px solid var(--linha);border-radius:12px;padding:1rem;margin-bottom:1rem;align-self:center}
+
 /* Rodapé */
 .rodape{background:var(--marinho);color:#d9e3f2;border-top:6px solid var(--amarelo)}
 .rodape .faixa{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:1rem 2rem;padding-block:2.5rem}
