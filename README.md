@@ -20,6 +20,7 @@ e copie um item da lista em `downloads.html`. O limite é de 25 MB por arquivo.
 | Arquivo | Para que serve |
 | --- | --- |
 | `style.css` | Cores, fonte e layout de todas as páginas |
+| `?v=2` nas páginas | Ao mudar `style.css` ou `site.js`, troque o número em todas as páginas, para o navegador não usar a versão antiga guardada |
 | `site.js` | Filtro de projetos, vídeo na página e desafio binário |
 | `arquivos/` | Material para baixar, uma pasta por projeto |
 | `arquivos/bip-1/` | Peças, programas, atividades e circuitos do BIP_1. Ao mudar um arquivo, refaça também o ZIP da pasta |
