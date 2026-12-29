@@ -20,7 +20,7 @@ e copie um item da lista em `downloads.html`. O limite é de 25 MB por arquivo.
 | Arquivo | Para que serve |
 | --- | --- |
 | `style.css` | Cores, fonte e layout de todas as páginas |
-| `?v=5` nas páginas | Ao mudar `style.css` ou `site.js`, troque o número em todas as páginas, para o navegador não usar a versão antiga guardada |
+| `?v=6` nas páginas | Ao mudar `style.css` ou `site.js`, troque o número em todas as páginas, para o navegador não usar a versão antiga guardada |
 | `site.js` | Filtro de projetos, vídeo na página e os desafios binário, do xadrez e do Super Coletor |
 | `arquivos/` | Material para baixar, uma pasta por projeto |
 | `arquivos/bip-1/` | Peças, programas, atividades e circuitos do BIP_1. Ao mudar um arquivo, refaça também o ZIP da pasta |
@@ -39,6 +39,6 @@ compartilhando as adaptações com a mesma licença.
 Não entram nesta licença:
 
 - `arquivos/bip-1/pecas-bip/` e as imagens `conceito-*.jpg` e `bipeco-*.jpg`, do Setor de Tecnologia e Inovação da Secretaria Municipal de Educação de Embu das Artes;
-- as imagens `super-coletor-*.jpg` e o personagem Super Coletor, da Secretaria de Educação de Embu das Artes e da Embu Ecológica (Grupo Enob);
+- as imagens `super-coletor-*.jpg` e `mascote-*.jpg`, o vídeo em `videos/`, o personagem Super Coletor e os mascotes das escolas, da Secretaria de Educação de Embu das Artes e da Embu Ecológica (Grupo Enob);
 - a fonte Poppins, em `fontes/`, que tem licença própria;
 - os jogos da Lilibô e os modelos 3D de outros autores, que o site só indica por link.
