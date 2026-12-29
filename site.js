@@ -154,3 +154,72 @@ if (coletor) {
   limpar();
   coletor.hidden = false;
 }
+
+// Desafio das planificações do cubo
+const cubo = document.querySelector('.cubo');
+if (cubo) {
+  const FIGURAS = '0100/1111/0010 0100/1111/0100 1000/1110/0011 1000/1111/0001 1000/1111/0010 1000/1111/0100 1000/1111/1000 1100/0110/0011 1100/0111/0010 1100/0111/0100 11100/00111 111/111 11111/00100 1111/1001 1111/0110 1111/1100 110/111/100 1110/1011 1111/0100/0100 1100/0100/0111 11000/01111 101/111/010'.split(' ');
+  const svg = document.getElementById('figura');
+  const veredito = document.getElementById('veredito');
+  let casas = [];
+  let faces = [];
+  let texto = '';
+
+  // Rola um dado pela figura e anota qual face encosta em cada quadrado. Faces opostas somam 7.
+  const rolar = (lista) => {
+    const achar = (x, y) => lista.findIndex((c) => c[0] === x && c[1] === y);
+    const estado = [];
+    estado[0] = [1, 2, 3];
+    const fila = [0];
+    while (fila.length) {
+      const i = fila.pop();
+      const [x, y] = lista[i];
+      const [baixo, norte, leste] = estado[i];
+      [[x + 1, y, [leste, norte, 7 - baixo]], [x - 1, y, [7 - leste, norte, baixo]],
+        [x, y - 1, [norte, 7 - baixo, leste]], [x, y + 1, [7 - norte, baixo, leste]]].forEach(([a, b, novo]) => {
+        const k = achar(a, b);
+        if (k >= 0 && !estado[k]) { estado[k] = novo; fila.push(k); }
+      });
+    }
+    return estado.map((e) => e[0]);
+  };
+  const desenhar = (mostrar) => {
+    const lado = 44;
+    const largura = (Math.max(...casas.map((c) => c[0])) + 1) * lado;
+    const altura = (Math.max(...casas.map((c) => c[1])) + 1) * lado;
+    svg.innerHTML = casas.map(([x, y], i) => {
+      const px = (268 - largura) / 2 + x * lado;
+      const py = (268 - altura) / 2 + y * lado;
+      const repete = mostrar && faces.filter((f) => f === faces[i]).length > 1;
+      return `<rect x="${px}" y="${py}" width="${lado}" height="${lado}"${repete ? ' class="repete"' : ''}/>`
+        + (mostrar ? `<text x="${px + lado / 2}" y="${py + lado / 2}">${faces[i]}</text>` : '');
+    }).join('');
+  };
+  const sortear = () => {
+    const antes = texto;
+    while (texto === antes) texto = FIGURAS[Math.floor(Math.random() * FIGURAS.length)];
+    casas = [];
+    texto.split('/').forEach((linha, y) => [...linha].forEach((q, x) => { if (q === '1') casas.push([x, y]); }));
+    for (let i = Math.floor(Math.random() * 4); i > 0; i -= 1) {
+      const alto = Math.max(...casas.map((c) => c[1]));
+      casas = casas.map(([x, y]) => [alto - y, x]);
+    }
+    faces = rolar(casas);
+    const linhas = [];
+    casas.forEach(([x, y]) => { (linhas[y] = linhas[y] || []).push(x + 1); });
+    svg.setAttribute('aria-label', `Figura com seis quadrados. ${linhas.map((l, i) => `Linha ${i + 1}: colunas ${l.sort().join(', ')}`).join('. ')}.`);
+    desenhar(false);
+    veredito.textContent = 'Escolha uma resposta.';
+  };
+  cubo.querySelectorAll('[data-fecha]').forEach((b) => b.addEventListener('click', () => {
+    const fecha = new Set(faces).size === 6;
+    const certo = (b.dataset.fecha === '1') === fecha;
+    veredito.textContent = `${certo ? 'Acertou!' : 'Ainda não.'} ${fecha
+      ? 'Fecha: cada quadrado vira uma face diferente, de 1 a 6.'
+      : 'Não fecha: os quadrados amarelos com o mesmo número caem na mesma face, e sobra um buraco.'}`;
+    desenhar(true);
+  }));
+  document.getElementById('nova-figura').addEventListener('click', sortear);
+  sortear();
+  cubo.hidden = false;
+}

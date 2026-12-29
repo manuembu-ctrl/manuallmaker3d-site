@@ -174,3 +174,10 @@ dl{margin:0} dt{font-weight:600} dd{margin:0 0 .9rem;color:var(--suave)}
 @media (max-width:760px){.destinos{grid-template-columns:repeat(2,minmax(0,1fr))}.destinos .ponto{grid-column:1/-1}}
 .alta{max-width:27rem;margin-inline:auto}
 .marcas{list-style:disc;padding-left:1.4rem}.marcas li{margin-bottom:.5rem}
+.duplas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:46rem}
+#figura{display:block;width:min(100%,24rem);height:auto}
+#figura rect{fill:var(--ciano);stroke:var(--marinho);stroke-width:3}
+#figura rect.repete{fill:var(--amarelo)}
+#figura text{font:700 18px Poppins,system-ui,sans-serif;fill:var(--marinho);text-anchor:middle;dominant-baseline:central}
+.cubo{margin-bottom:2rem}
+.ideias+h3,.ideias+.duas{margin-top:2rem}
