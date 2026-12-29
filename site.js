@@ -80,3 +80,35 @@ if (binario) {
   });
   binario.hidden = false;
 }
+
+// Desafio das casas do xadrez
+const xadrez = document.querySelector('.xadrez');
+if (xadrez) {
+  const casas = [...xadrez.querySelectorAll('[data-casa]')];
+  const pedida = document.getElementById('casa');
+  const resposta = document.getElementById('resposta');
+  const apagar = () => casas.forEach((c) => c.setAttribute('aria-pressed', false));
+  casas.forEach((c) => c.addEventListener('click', () => {
+    apagar();
+    c.setAttribute('aria-pressed', true);
+    const nome = c.dataset.casa;
+    if (nome !== pedida.textContent) {
+      resposta.textContent = `Você acendeu ${nome}. Tente de novo.`;
+      return;
+    }
+    const coluna = 'abcdefgh'.indexOf(nome[0]) + 1;
+    const total = coluna + Number(nome[1]);
+    const par = total % 2 === 0;
+    resposta.textContent = `Acertou! A letra ${nome[0]} é a coluna ${coluna}, e ${coluna} + ${nome[1]} = ${total}. `
+      + `Soma ${par ? 'par, casa escura' : 'ímpar, casa clara'}. Será que isso vale para todas?`;
+  }));
+  document.getElementById('outra').addEventListener('click', () => {
+    const antes = pedida.textContent;
+    while (pedida.textContent === antes) {
+      pedida.textContent = casas[Math.floor(Math.random() * 64)].dataset.casa;
+    }
+    apagar();
+    resposta.textContent = 'Toque em uma casa.';
+  });
+  xadrez.hidden = false;
+}

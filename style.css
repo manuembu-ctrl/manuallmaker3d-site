@@ -151,3 +151,15 @@ dl{margin:0} dt{font-weight:600} dd{margin:0 0 .9rem;color:var(--suave)}
 .ideias{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
 .ideias img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:.5rem}
 @media (max-width:760px){.ideias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tres{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2rem}
+.tabuleiro{display:grid;grid-template-columns:1.5rem repeat(8,minmax(0,1fr));max-width:30rem;margin-bottom:1rem}
+.eixo{display:grid;place-items:center;font-weight:600;color:var(--ciano);min-height:1.75rem}
+.tabuleiro button{aspect-ratio:1;border:0;border-radius:0;padding:0;cursor:pointer;background:#e9f0f8}
+.tabuleiro .escuro{background:#3d5a80}
+.tabuleiro button:hover{box-shadow:inset 0 0 0 3px var(--ciano)}
+.tabuleiro button:focus-visible{outline:3px solid var(--ciano);outline-offset:-3px}
+.tabuleiro [aria-pressed=true]{background:radial-gradient(circle,#fff 12%,var(--amarelo) 60%)}
+#resposta{font-weight:600;font-size:1.125rem}
+@media (max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
+.xadrez,.binario{margin-bottom:2rem}
