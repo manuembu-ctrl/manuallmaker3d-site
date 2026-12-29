@@ -1,0 +1,28 @@
+BIP - ESTOJO FIXO PARA TABLET, PEÇAS PARA IMPRESSÃO 3D
+Projeto BIP_1, canal Manu_All_Maker - https://manuallmaker3d.com.br/bip-1
+Arquivos da pasta do Projeto BIP, do Setor de Tecnologia e Inovação da
+Secretaria Municipal de Educação de Embu das Artes.
+
+ANTES DE IMPRIMIR
+Projeto para um tablet de 200 x 120 x 12 mm (medida de fora), sem motores.
+A moldura da cabeça tem 234 mm de largura: confira se cabe na sua impressora.
+Imprima uma peça pequena de teste e confira os encaixes.
+
+PEÇAS (medidas externas em mm)
+  moldura_cabeca ........ 234 x 154 x 6
+  caixa_cabeca .......... 209 x 129 x 30
+  presilhas_tablet ...... quatro presilhas no mesmo arquivo
+  pescoco ............... 78 x 78 x 40
+  corpo ................. 156 x 146 x 88 (vão interno de 150 x 140 x 85)
+  tampa_corpo ........... 157 x 147 x 4
+  base .................. 190 x 160 x 12, com ventilação
+  lateral_decorativa .... 12 x 140 x 48
+Sugestão: bico de 0,4 mm, camada de 0,2 mm, 4 paredes e preenchimento de 20 a 30%.
+Use PETG nas peças que seguram peso.
+
+QUER MUDAR UMA MEDIDA?
+Abra projeto-bip.scad no OpenSCAD, escolha a peça na variável "peca", aperte F6 e exporte o STL.
+
+SEGURANÇA
+Não feche dentro do corpo uma fonte ligada na tomada sem a ventilação pedida pelo fabricante.
+Rede elétrica é trabalho para um adulto com experiência.

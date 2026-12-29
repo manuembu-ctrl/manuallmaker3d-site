@@ -26,3 +26,17 @@ e copie um item da lista em `downloads.html`. O limite é de 25 MB por arquivo.
 | `imagens/` e `fontes/` | Fotos do site e fonte Poppins (licença em `fontes/LICENSE`) |
 | `_headers` | Regras de segurança e cache do Cloudflare Pages |
 | `google87a649045b840be5.html` | Verificação do Google Search Console. Não apague |
+| `LICENSE` | Texto completo da licença Creative Commons BY-NC-SA 4.0 |
+
+## Licença
+
+Os materiais próprios do Manu All Maker 3D (textos, atividades, programas, peças e fotos) usam a licença
+[Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br):
+pode usar, copiar e adaptar sem fins comerciais, com crédito a "Manoel Santos, canal Manu_All_Maker",
+compartilhando as adaptações com a mesma licença.
+
+Não entram nesta licença:
+
+- `arquivos/bip-1/pecas-bip/` e as imagens `conceito-*.jpg` e `bipeco-*.jpg`, do Setor de Tecnologia e Inovação da Secretaria Municipal de Educação de Embu das Artes;
+- a fonte Poppins, em `fontes/`, que tem licença própria;
+- os jogos da Lilibô e os modelos 3D de outros autores, que o site só indica por link.

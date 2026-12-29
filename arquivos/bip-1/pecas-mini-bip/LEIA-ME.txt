@@ -35,6 +35,25 @@ QUER MUDAR UMA MEDIDA?
 O arquivo pecas.py gera todas as peças a partir dos números do começo do arquivo.
 Precisa de Python com numpy e scikit-image. Rode: python pecas.py
 
+PROBLEMA CONHECIDO
+Na montagem de teste, as esferas ficaram mais altas que as rodas, e as rodas giraram no ar.
+Sem as esferas o robô anda, mas o corpo raspa na mesa. O ajuste da altura ainda está em estudo.
+Confira se as rodas tocam a mesa antes de colar os rodízios.
+
 ENERGIA
-O esquema completo de alimentação ainda será publicado. Não ligue mais de 5,5 V no pino VSYS do Pico.
-Bateria de lítio pede placa de proteção, carregador próprio e a presença de um adulto.
+Duas baterias 18650 iguais, em série: 7,4 V, e até 8,4 V com carga completa.
+Baterias -> placa de proteção BMS 2S -> chave -> dois caminhos:
+  - direto para o driver MX1508. Os motores N20 são de 6 V, e o programa limita a força.
+  - regulador de 5 V e pelo menos 3 A, ajustado para 5,0 V ANTES de ligar os servos, o Pico (VSYS) e a CYD.
+Capacitor eletrolítico de 2200 uF e 16 V na entrada do regulador, com o negativo no GND.
+Ele evitou que a tela apagasse na partida dos motores.
+Una todos os GND. O desenho está em circuitos/esquema-mini-bip.png, no site e no GitHub.
+
+SEGURANÇA
+Bateria de lítio pede placa de proteção, carregador próprio de duas células e um adulto presente.
+Carregue fora do robô. Nunca misture baterias diferentes nem use bateria amassada ou com o plástico rasgado.
+
+LICENÇA
+Creative Commons BY-NC-SA 4.0. Você pode usar, copiar e adaptar sem fins comerciais, com crédito
+a "Manoel Santos, canal Manu_All_Maker", e deve compartilhar as adaptações com a mesma licença.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br

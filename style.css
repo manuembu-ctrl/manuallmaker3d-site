@@ -140,3 +140,14 @@ dl{margin:0} dt{font-weight:600} dd{margin:0 0 .9rem;color:var(--suave)}
   .arquivos .botao{grid-column:1/-1;justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.arquivos h4{font-size:1.15rem;margin:0 0 .25rem}
+.grupo{margin:2rem 0 0}
+.licenca{margin-top:1.5rem;max-width:75ch}
+.foto{width:100%;height:auto;border-radius:12px;display:block}
+.larga{margin-bottom:2rem}
+.rolar+p{margin-top:1.25rem}
+.passos{padding-left:1.4rem;list-style:decimal}.passos li{margin-bottom:.5rem}
+.ideias{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.ideias img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:.5rem}
+@media (max-width:760px){.ideias{grid-template-columns:repeat(2,minmax(0,1fr))}}

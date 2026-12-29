@@ -24,20 +24,55 @@ const char ROSTO_HTML[] PROGMEM = R"rawliteral(
   #painel button { font-size: 2.6vh; margin: 6px; padding: 12px 18px; border-radius: 10px; border: 0;
     background: #2b5876; color: #fff; }
   #info { color: #9ab; font-size: 2.2vh; margin-top: 6px; }
+  #resp { position: absolute; left: 0; right: 0; bottom: 11%; text-align: center; display: none; z-index: 5; }
+  #resp button { font-size: 5vh; min-width: 14vw; margin: 1vh 0.8vw; padding: 2vh 2.2vw; border-radius: 2vh; border: 0;
+    color: #fff; background: #2b6cb0; box-shadow: 0 0.6vh 0 rgba(0,0,0,.4); }
+  #resp button.sim { background: #1f9d55; } #resp button.nao { background: #c0392b; }
+  #resp button.num { min-width: 7vw; padding: 2vh 1.4vw; }
+#bin{position:absolute;left:0;right:0;top:0;padding:2.5vh 0 1.5vh;background:rgba(0,0,0,.6);text-align:center;display:none;z-index:4}
+#bin .c{display:inline-block;vertical-align:top;width:15vw;max-width:22vh;height:27vh;margin:0 .8vw;border-radius:2vh;background:#fff;color:#123;position:relative;box-shadow:0 .7vh 0 rgba(0,0,0,.45)}
+#bin .c .pts{position:absolute;left:6%;right:6%;top:8%;height:62%;line-height:0}
+#bin .c .p{display:inline-block;width:2.6vh;height:2.6vh;margin:.35vh;border-radius:50%;background:#e8590c}
+#bin .c .v{position:absolute;left:0;right:0;bottom:5%;font-size:4.5vh;font-weight:bold}
+#bin .c.zero{background:#1d3557;color:#6d8fb5}
+#bin .c.zero .pts{display:none}
+#bin .c.zero .v:before{content:'0';display:block;font-size:11vh;margin-bottom:3vh;color:#fff}
+#bin .c.toca{outline:.6vh dashed #ffd43b}
+#bin .bits{color:#ffd43b;font-size:6vh;font-weight:bold;letter-spacing:2.5vw;margin-top:1.2vh;text-shadow:0 .4vh 0 #000}
+#magico{position:absolute;left:8%;right:8%;top:4vh;display:none;z-index:4;background:#fff8e1;border-radius:3vh;padding:1.5vh 1vw 2vh;text-align:center;box-shadow:0 1vh 0 rgba(0,0,0,.45)}
+#magico .tt{font-size:4.5vh;font-weight:bold;color:#7a4a00;margin-bottom:1vh}
+#magico .n{display:inline-block;width:10%;margin:.6vh 1%;padding:1.3vh 0;font-size:5.2vh;font-weight:bold;color:#123;background:#ffe08a;border-radius:1.5vh}
+#placar{position:absolute;left:0;right:0;top:0;display:none;z-index:6;pointer-events:none}
+#placar div{position:absolute;top:1vh;padding:1vh 2vw;border-radius:0 0 2vh 2vh;font-size:4.5vh;font-weight:bold;color:#fff;opacity:.55}
+#placar .a{left:1vw;background:#1971c2}#placar .b{right:1vw;background:#e8590c}
+#placar .vez{opacity:1;box-shadow:0 0 0 .5vh #ffd43b}
+#resp .vis{display:inline-block;min-width:22vw;font-size:6vh;font-weight:bold;color:#123;background:#fff;border-radius:2vh;padding:1.2vh 2vw;margin:1vh .8vw;vertical-align:middle}
+#resp button.tec{min-width:7.5vw;padding:1.8vh 1vw;margin:.6vh .4vw}
+#resp button.ok{background:#1f9d55}#resp button.apaga{background:#868e96}
 </style>
 </head>
 <body>
 <canvas id="tela"></canvas>
 <div id="legenda"></div>
 <div id="status"></div>
+<div id="resp"></div>
+<div id="bin"></div>
+<div id="magico"></div>
+<div id="placar"><div class="a"></div><div class="b"></div></div>
+
 <div id="painel">
   <button data-c="acenar">Acenar</button>
   <button data-c="danca">Dançar</button>
   <button data-c="girar">Girar</button>
   <button data-c="falar:Olá! Eu sou o Bip, modelo BIP-01, um robô feito de papelão e peças reaproveitadas. Sabia que computadores pensam com bits, zeros e uns? Vamos aprender juntos!">Apresentar</button>
+  <button data-c="conversar">Conversar</button>
+  <button data-c="historia">História</button>
+  <button data-c="bz_conta">Contas com o Bipzinho</button>
+  <button data-c="bz_morse">Código Bip</button>
+  <button data-c="binario">Números binários</button>
   <button data-c="desafio">Desafio</button>
   <button data-c="curiosidade">Curiosidade</button>
-  <button data-c="palmas">Jogo das palmas</button>
+  <button data-c="palmas">Jogo das contas</button>
   <button data-c="nivel">Nível do jogo</button>
   <button data-c="parar">Parar jogo</button>
   <button data-c="dormir">Dormir</button>
@@ -338,6 +373,8 @@ function conectar() {
     else if (m.t === 'olhar') { olharAlvo.x = m.x; olharAlvo.y = m.y; proximoOlhar = agora() + 2500; }
     else if (m.t === 'som') sons(m.v, m.n);
     else if (m.t === 'texto') mostrarTexto(m.v);
+    else if (m.t === 'resp') mostrarResp(m);
+    else if (m.t === 'bin' || m.t === 'magico' || m.t === 'placar') binMsg(m);
     else if (m.t === 'info') {
       infoEl.innerHTML = 'estado: ' + m.estado + ' | distância: ' + m.dist + ' cm | temperatura: ' +
         m.temp + ' °C | luz: ' + m.luz;
@@ -379,6 +416,29 @@ function simular(cmd) {
   else if (cmd === 'dormir') definirEmocao('sono');
   else if (cmd === 'danca') { definirEmocao('feliz'); sons('musica'); }
   else definirEmocao('surpreso');
+}
+
+/* ---------- botoes de resposta (o Bip pergunta, a crianca toca) ---------- */
+var respEl = document.getElementById('resp');
+function mostrarResp(m) {
+  respEl.innerHTML = '';
+  if (m.tipo === 'fim') { respEl.style.display = 'none'; if(typeof binMontando!=='undefined'&&binMontando){binMontando=false;binAtualizar();}return; }
+  if (m.tipo === 'teclado' || m.tipo === 'bin') { binResp(m); return; }
+  var lista = [], i;
+  if (m.tipo === 'sn') lista = [['SIM', 'sim', 'sim'], ['NÃO', 'nao', 'nao']];
+  else if (m.tipo === 'num') { for (i = (m.min || 0); i <= (m.max || 10); i++) lista.push([String(i), String(i), 'num']); }
+  else if (m.tipo === 'op') { var o = String(m.op).split('|'); for (i = 0; i < o.length; i++) lista.push([(i + 1) + ' · ' + o[i], String(i), '']);   /* numero = cartao de resposta do Bipzinho */ }
+  else if (m.tipo === 'palma') lista = [['PALMA!', 'palma', 'sim']];
+  for (i = 0; i < lista.length; i++) {
+    var b = document.createElement('button');
+    b.appendChild(document.createTextNode(lista[i][0]));
+    b.className = lista[i][2];
+    (function (valor) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); respEl.style.display = 'none'; bip(1200, 0.08); enviar('resp:' + valor); });
+    })(lista[i][1]);
+    respEl.appendChild(b);
+  }
+  respEl.style.display = 'block';
 }
 
 /* ---------- toques ---------- */
@@ -435,6 +495,79 @@ document.addEventListener('keydown', function (e) {
 if (location.protocol === 'file:' || location.protocol === 'https:') iniciarDemo(); else conectar();
 proximaPiscada = agora() + 1500;
 quadro();
+var BIN_ENVIA = function (v) { enviar(v); };
+/* ---------- modulo de binario: cartoes 16-8-4-2-1, cartoes magicos, placar e teclado ---------- */
+var binEl = document.getElementById('bin'), magEl = document.getElementById('magico'), plaEl = document.getElementById('placar');
+var binCartas = [], binMontando = false;
+function binDesenhar(bits, tocavel) {
+  binEl.innerHTML = ''; binCartas = [];
+  var n = bits.length, i, k, linha = document.createElement('div');
+  for (i = 0; i < n; i++) {
+    var valor = 1 << (n - 1 - i), c = document.createElement('div'), pts = document.createElement('div'), v = document.createElement('div');
+    pts.className = 'pts'; v.className = 'v'; v.appendChild(document.createTextNode(String(valor)));
+    for (k = 0; k < valor; k++) { var p = document.createElement('span'); p.className = 'p'; pts.appendChild(p); }
+    c.appendChild(pts); c.appendChild(v);
+    c.valor = valor; c.cima = bits.charAt(i) === '1';
+    c.className = 'c' + (c.cima ? '' : ' zero') + (tocavel ? ' toca' : '');
+    if (tocavel) (function (carta) {
+      carta.addEventListener('click', function (e) { e.stopPropagation(); carta.cima = !carta.cima; bip(carta.cima ? 1400 : 700, 0.06); binAtualizar(); });
+    })(c);
+    binCartas.push(c); linha.appendChild(c);
+  }
+  binEl.appendChild(linha);
+  var b = document.createElement('div'); b.className = 'bits'; binEl.appendChild(b);
+  binAtualizar(); binEl.style.display = 'block';
+}
+function binAtualizar() {
+  var s = '', i;
+  for (i = 0; i < binCartas.length; i++) {
+    var c = binCartas[i];
+    c.className = 'c' + (c.cima ? '' : ' zero') + (binMontando ? ' toca' : '');
+    s += c.cima ? '1' : '0';
+  }
+  var b = binEl.querySelector('.bits'); if (b) b.innerHTML = s;
+}
+function binSoma() { var t = 0, i; for (i = 0; i < binCartas.length; i++) if (binCartas[i].cima) t += binCartas[i].valor; return t; }
+function binMsg(m) {
+  if (m.t === 'bin') {
+    if (m.fim) { binEl.style.display = 'none'; binMontando = false; return; }
+    binMontando = false; binDesenhar(String(m.bits), false);
+  } else if (m.t === 'magico') {
+    if (m.fim) { magEl.style.display = 'none'; return; }
+    var h = '<div class="tt">' + m.titulo + '</div>', ns = String(m.nums).split(' '), i;
+    for (i = 0; i < ns.length; i++) h += '<span class="n">' + ns[i] + '</span>';
+    magEl.innerHTML = h; magEl.style.display = 'block';
+  } else if (m.t === 'placar') {
+    if (m.fim) { plaEl.style.display = 'none'; return; }
+    var a = plaEl.querySelector('.a'), b = plaEl.querySelector('.b');
+    a.innerHTML = 'Azul ' + m.a; b.innerHTML = 'Laranja ' + m.b;
+    a.className = 'a' + (m.vez === 'a' ? ' vez' : ''); b.className = 'b' + (m.vez === 'b' ? ' vez' : '');
+    plaEl.style.display = 'block';
+  }
+}
+function binBotao(txt, cls, fn) {
+  var b = document.createElement('button'); b.appendChild(document.createTextNode(txt)); b.className = cls;
+  b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); respEl.appendChild(b); return b;
+}
+function binResp(m) {            /* tipos 'teclado' e 'bin' */
+  respEl.innerHTML = '';
+  if (m.tipo === 'bin') {          /* a turma vira os cartoes e toca OK */
+    var z = '', i; for (i = 0; i < (m.n || 5); i++) z += '0';
+    binMontando = true; binDesenhar(z, true);
+    binBotao('OK', 'ok', function () { binMontando = false; binAtualizar(); respEl.style.display = 'none'; bip(1200, 0.08); BIN_ENVIA('resp:' + binSoma()); });
+  } else {                         /* teclado numerico */
+    var vis = document.createElement('span'), txt = '', max = m.max || 3;
+    vis.className = 'vis'; vis.innerHTML = '?'; respEl.appendChild(vis);
+    var por = function () { vis.innerHTML = txt === '' ? '?' : txt; };
+    for (i = 1; i <= 10; i++) (function (d) {
+      if (i === 6) respEl.appendChild(document.createElement('br'));
+      binBotao(String(d), 'tec', function () { if (txt.length < max) { txt = (txt === '0' ? '' : txt) + d; por(); bip(900 + d * 60, 0.05); } });
+    })(i % 10);
+    binBotao('⌫', 'tec apaga', function () { txt = txt.substring(0, txt.length - 1); por(); });
+    binBotao('OK', 'tec ok', function () { if (txt === '') return; respEl.style.display = 'none'; bip(1200, 0.08); BIN_ENVIA('resp:' + txt); });
+  }
+  respEl.style.display = 'block';
+}
 </script>
 </body>
 </html>

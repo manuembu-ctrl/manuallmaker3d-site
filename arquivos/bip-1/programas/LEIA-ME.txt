@@ -2,26 +2,57 @@ PROGRAMAS DO BIP_1
 Canal Manu_All_Maker - https://manuallmaker3d.com.br/bip-1
 
 MINI BIP (dois cérebros)
-  rosto_cyd ............ rosto na tela CYD de 2,4" (ESP32-2432S024)
-  mini_bip_pescoco ..... teste do pescoço no Raspberry Pi Pico, que conversa com o rosto
+  rosto_cyd_wifi ....... rosto na tela CYD de 2,4" (ESP32-2432S024), com controle pelo Wi-Fi
+  mini_bip_pico ........ rodas, pescoço e sensores no Raspberry Pi Pico (v3, partida suave, em ajuste)
+  rosto_cyd ............ só o rosto, sem Wi-Fi
+  mini_bip_pescoco ..... teste do pescoço no Pico, que conversa com o rosto
+  teste_motores_pico ... testa só as rodas
 
 BIP (o irmão mais velho)
-  robo_corpo ........... programa do ESP32: sensores, rosto no tablet e jogo das palmas
+  robo_corpo ........... programa do ESP32 v3.3: sensores, rosto no tablet, jogos e números binários
   teste_som ............ testa só o sensor de som
   teste_ultrassom ...... testa só o sensor ultrassônico HC-SR04
 
+BIPZINHO
+  bipzinho_leitor ...... leitor de cartões v3.3 para a UNIHIKER K10. Conversa com o Bip.
+
 COMO USAR
 Abra cada pasta na Arduino IDE. Os arquivos de uma pasta ficam sempre juntos.
-Placas: "ESP32 Dev Module" para o rosto e o corpo, "Raspberry Pi Pico" (pacote de Earle Philhower) para o pescoço.
-Bibliotecas: LovyanGFX, WebSockets (Markus Sattler), ESP32Servo, DHT sensor library e Adafruit Unified Sensor.
+Placas: "ESP32 Dev Module" para o rosto da CYD e o corpo do Bip, "Raspberry Pi Pico" (pacote de
+Earle Philhower) para o Mini Bip e "unihiker k10" para o Bipzinho.
+Bibliotecas: LovyanGFX, WebSockets (Markus Sattler), ESP32Servo, Adafruit NeoPixel,
+DHT sensor library e Adafruit Unified Sensor.
+Se o robo_corpo ficar grande demais: Ferramentas > Partition Scheme > "Huge APP (3MB No OTA)".
+
+CONTROLAR O MINI BIP PELO CELULAR OU TABLET
+1. Grave rosto_cyd_wifi na CYD e mini_bip_pico no Pico.
+2. Entre na rede "Mini-Bip" e abra http://192.168.4.1. Não precisa de internet.
+3. Faça o primeiro teste com o robô LEVANTADO, com as rodas no ar. O quadrado vermelho para tudo.
+4. A página abre, mas ele não obedece? Confira o fio CYD IO22 -> Pico GP1 e o GND.
+   Confira o pino, não a cor do fio: em alguns cabos da CYD o preto não é o GND.
+5. O servo que inclina a cabeça vem desligado (USAR_TILT = false), porque o SG90 esquentava.
+6. Não tem fita de LED? Mude USAR_FITA para 0.
+7. No Monitor Serial (115200), digite min40, max55 ou rampa600 para ajustar força, velocidade
+   e arranque. Digite ajuste para ver os valores e anote: eles somem ao desligar.
+
+USAR O BIP COM O BIPZINHO E OS CARTÕES
+1. Ligue primeiro o Bip e depois o Bipzinho. Eles usam a mesma rede e a mesma senha.
+2. Mostre à câmera o cartão INÍCIO, os cartões do programa e o cartão FIM.
+3. Para os jogos de binário, toque e segure na tela do tablet e escolha "Números binários".
+
+SENHAS
+As redes "Bip-01" e "Mini-Bip" usam a senha "robo1234", só de exemplo. Antes de usar na escola,
+troque AP_SENHA (robo_corpo), SENHA_DO_BIP (bipzinho_leitor) e SENHA (rosto_cyd_wifi).
+As duas primeiras precisam ser iguais.
 
 TELA COM RISCOS OU CORES TROCADAS?
-Há versões da CYD com controladores diferentes. No começo do rosto_cyd.ino, mude TIPO_PAINEL
+Há versões da CYD com controladores diferentes. No começo do programa do rosto, mude TIPO_PAINEL
 e INVERTER_CORES, uma coisa de cada vez, e teste de novo.
 
-REDE WI-FI DO BIP
-O Bip cria a rede "Bip-01" com a senha "robo1234", só de exemplo. Troque a senha em AP_SENHA
-antes de usar na escola. O rosto abre em http://192.168.4.1 e a versão leve em http://192.168.4.1/leve
-
 SENSORES
-Ligue cada sensor no programa (USAR_ULTRASSOM, USAR_SOM, USAR_IR, USAR_DHT) só depois de conectá-lo.
+Ligue cada sensor no programa (chaves USAR_...) só depois de conectá-lo.
+
+LICENÇA
+Creative Commons BY-NC-SA 4.0. Você pode usar, copiar e adaptar sem fins comerciais, com crédito
+a "Manoel Santos, canal Manu_All_Maker", e deve compartilhar as adaptações com a mesma licença.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br

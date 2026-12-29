@@ -1,0 +1,36 @@
+BIPZINHO - PEÇAS PARA IMPRESSÃO 3D (UNIHIKER K10)
+Projeto BIP_1, canal Manu_All_Maker - https://manuallmaker3d.com.br/bip-1
+
+PEÇAS (já na posição de impressão, sem suporte)
+  k10_frente_v3 ........... rosto com orelhas e antena
+  k10_tampa_v4 ............ tampa traseira, com passagem para o cabo da bateria
+  k10_base_bip_sentado .... corpo sentado, impresso de cabeça para baixo
+  k10_base_fundo .......... fundo da base, com lugar para o carregador e uma bateria 18650
+Sugestão: camada de 0,2 mm e 3 paredes.
+Parafusos: 4 M2 x 10 na capa e 4 M2 x 8 no fundo da base. Cole pezinhos de borracha embaixo.
+
+COMECE PELA FRENTE E CONFIRA
+  - A janela mostra a tela inteira?
+  - A fresta de cima fica sobre o sensor de luz e o microfone?
+  - O rasgo lateral fica sobre os botões RST, A e B?
+Se a placa ficar folgada, cole um pedacinho de espuma dentro da tampa.
+
+LIGAÇÃO DA BATERIA (só com um adulto)
+  18650 (+) -> B+ do TP4056          18650 (-) -> B- do TP4056
+  OUT+ do TP4056 -> chave -> "+" do conector BAT IN da K10
+  OUT- do TP4056 -> "-" do conector BAT IN da K10
+  Confira o + e o - na K10 antes de encaixar o conector.
+  Use um módulo TP4056 com proteção (o que tem saídas OUT+ e OUT-).
+  Aqui é uma bateria só. Esse carregador NÃO serve para as duas baterias em série do Mini Bip.
+  Carregue pela porta USB-C da base, com alguém por perto. Nunca use bateria amassada,
+  com o plástico rasgado ou que esquente.
+  Sem bateria, a K10 também funciona ligada no cabo USB.
+
+QUER MUDAR UMA MEDIDA?
+base_k10.py gera a base e capa_k10.py gera a frente e a tampa. Os dois usam o csg.py.
+Precisa de Python com numpy e scikit-image. Rode: python base_k10.py
+
+LICENÇA
+Creative Commons BY-NC-SA 4.0. Você pode usar, copiar e adaptar sem fins comerciais, com crédito
+a "Manoel Santos, canal Manu_All_Maker", e deve compartilhar as adaptações com a mesma licença.
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
