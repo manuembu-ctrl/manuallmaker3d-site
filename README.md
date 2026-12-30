@@ -40,6 +40,7 @@ Não entram nesta licença:
 
 - `arquivos/bip-1/pecas-bip/` e as imagens `conceito-*.jpg` e `bipeco-*.jpg`, do Setor de Tecnologia e Inovação da Secretaria Municipal de Educação de Embu das Artes;
 - os modelos 3D de outros autores que aparecem nas imagens `escola-ciencias.jpg`, `escola-tutancamon.jpg`, `escola-nefertiti.jpg` e `escola-mapa.jpg`;
+- a imagem `cartao-embaixador.jpg`, com o retrato de Manoel Santos e as marcas do Ministério da Educação e das universidades;
 - as imagens `super-coletor-*.jpg` e `mascote-*.jpg`, o vídeo em `videos/`, o personagem Super Coletor e os mascotes das escolas, da Secretaria de Educação de Embu das Artes e da Embu Ecológica (Grupo Enob);
 - a fonte Poppins, em `fontes/`, que tem licença própria;
 - os jogos da Lilibô e os modelos 3D de outros autores, que o site só indica por link.
